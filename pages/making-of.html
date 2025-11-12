@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <!-- Configurações básicas da página -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mamihlapinatapai - Making Of</title>
+
+        <!-- Ícones e estilos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+        <link rel="stylesheet" href="../styles/style.css" />
+
+        <!-- Carregando a imagem -->
+        <link rel="preload" as="image" href="../assets/poster.webp" />
+    </head>
+
+    <body>
+        <!-- Estrutura principal da página -->
+        <div id="wrapper">
+            <!-- Cabeçalho com logo e menu de navegação -->
+            <div id="header">
+                <h1 id="logo">
+                    <a href="../index.html">
+                        <img src="../assets/logo-banner.png" alt="Mamihlapinatapai - Página Inicial" />
+                    </a>
+                </h1>
+
+                <!-- Botão do menu (hambúrguer pra mobile) -->
+                <button id="menu-toggle" aria-controls="nav-bar" aria-expanded="false" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul id="nav-bar">
+                    <li class="nav-link">
+                        <a href="../index.html"><i class="fa-solid fa-home"></i> Início</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="making-of.html"><i class="fa-solid fa-video"></i> Making Of</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="elenco.html"><i class="fa-solid fa-clapperboard"></i> Elenco</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="contato.html"><i class="fa-solid fa-phone"></i> Contato</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="curiosidades.html"><i class="fa-solid fa-scroll"></i> Curiosidades</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="oraculo.html"><i class="fa-solid fa-dice"></i> Oráculo</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Container principal da página do Making Of -->
+            <div id="home-container">
+                <!-- Bloco com o vídeo do Making Of e botão pra assistir -->
+                <div id="video">
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="video-preview-box" aria-label="Assistir ao Making Of no YouTube">
+                        <img src="../assets/images/thumbnail.jpg" alt="Thumbnail do Making Of" />
+                        <!-- Botão de play fake, só pra ficar bonitinho -->
+                        <div class="play-icon-overlay">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                    </a>
+
+                    <!-- Botão direto pro YouTube -->
+                    <a target="_blank" class="button-secondary" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"> <i class="fa-brands fa-youtube"></i>Assistir Making Of no YouTube </a>
+                </div>
+
+                <!-- Seção sobre os bastidores -->
+                <div id="about">
+                    <h2 class="card-title">Making Of</h2>
+
+                    <!-- Descrição do conteúdo do Making Of -->
+                    <div id="project-description">
+                        <p>Acompanhe do processo criativo até a execução das filmagens do nosso curta!</p>
+                    </div>
+
+                    <!-- Lista de recursos/features do Making Of -->
+                    <div class="making-of-features">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fa-solid fa-camera-retro"></i>
+                                <div>
+                                    <strong>Erros de Gravação</strong>
+                                    <span>Nossas falhas mais engraçadas e inesperadas.</span>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <div>
+                                    <strong>Processo Criativo</strong>
+                                    <span>Do roteiro original até a cena finalizada.</span>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fa-solid fa-users"></i>
+                                <div>
+                                    <strong>Depoimentos da Equipe</strong>
+                                    <span>O que o elenco e a direção têm a dizer sobre o projeto.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <footer id="footer">
+                <p>&copy; 2025 Mamihlapinatapai. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script principal da página -->
+        <script src="../scripts/main.js"></script>
+    </body>
+</html>

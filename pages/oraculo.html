@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <!-- Configurações básicas da página -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mamihlapinatapai - Oráculo</title>
+
+        <!-- Ícones e estilos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+        <link rel="stylesheet" href="../styles/style.css" />
+
+        <link rel="preload" as="image" href="../assets/poster.webp" />
+    </head>
+
+    <body>
+        <!-- Estrutura principal da página -->
+        <div id="wrapper">
+            <!-- Cabeçalho com logo e menu de navegação -->
+            <div id="header">
+                <h1 id="logo">
+                    <a href="../index.html">
+                        <img src="../assets/logo-banner.png" alt="Mamihlapinatapai - Oráculo" />
+                    </a>
+                </h1>
+
+                <!-- Botão do menu (aquele hambúrguer pra mobile) -->
+                <button id="menu-toggle" aria-controls="nav-bar" aria-expanded="false" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul id="nav-bar">
+                    <li class="nav-link">
+                        <a href="../index.html"><i class="fa-solid fa-home"></i> Início</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="making-of.html"><i class="fa-solid fa-video"></i> Making Of</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="elenco.html"><i class="fa-solid fa-clapperboard"></i> Elenco</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="contato.html"><i class="fa-solid fa-phone"></i> Contato</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="curiosidades.html"><i class="fa-solid fa-scroll"></i> Curiosidades</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="oraculo.html"><i class="fa-solid fa-dice"></i> Oráculo</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Container principal da página do Oráculo -->
+            <div id="page-container">
+                <!-- Cartão com o conteúdo do oráculo -->
+                <div class="page-card">
+                    <h2 class="card-title">Oráculo do Destino</h2>
+                    <p class="page-intro">Na dúvida se deve tomar a iniciativa? Pergunte ao oráculo... mas não nos responsabilizamos pela resposta!</p>
+
+                    <!-- Seção interativa do jogo do oráculo -->
+                    <div class="oracle-game">
+                        <!-- Área que mostra o resultado ou o ícone inicial -->
+                        <div class="oracle-display" id="oracle-display">
+                            <i class="fa-solid fa-dice-d20"></i>
+                        </div>
+
+                        <!-- Botão pra "consultar" o oráculo -->
+                        <button class="button-secondary" id="oracle-button">
+                            <i class="fa-solid fa-dice"></i>
+                            Consultar o Oráculo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <footer id="footer">
+                <p>&copy; 2025 Mamihlapinatapai. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script principal da página -->
+        <script src="../scripts/main.js"></script>
+    </body>
+</html>

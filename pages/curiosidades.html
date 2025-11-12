@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <!-- Configurações básicas da página -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mamihlapinatapai - Curiosidades</title>
+
+        <!-- Ícones e estilos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+        <link rel="stylesheet" href="../styles/style.css" />
+
+        <link rel="preload" as="image" href="../assets/poster.webp" />
+    </head>
+
+    <body>
+        <!-- Estrutura principal da página -->
+        <div id="wrapper">
+            <!-- Cabeçalho com logo e menu de navegação -->
+            <div id="header">
+                <h1 id="logo">
+                    <a href="../index.html">
+                        <img src="../assets/logo-banner.png" alt="Mamihlapinatapai - Página Inicial" />
+                    </a>
+                </h1>
+
+                <!-- Botão do menu (aquele hambúrguer pra mobile) -->
+                <button id="menu-toggle" aria-controls="nav-bar" aria-expanded="false" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul id="nav-bar">
+                    <li class="nav-link">
+                        <a href="../index.html"><i class="fa-solid fa-home"></i> Início</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="making-of.html"><i class="fa-solid fa-video"></i> Making Of</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="elenco.html"><i class="fa-solid fa-clapperboard"></i> Elenco</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="contato.html"><i class="fa-solid fa-phone"></i> Contato</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="curiosidades.html"><i class="fa-solid fa-scroll"></i> Curiosidades</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="oraculo.html"><i class="fa-solid fa-dice"></i> Oráculo</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Container principal da página de Curiosidades -->
+            <div id="page-container">
+                <div class="page-card">
+                    <!-- Título da seção -->
+                    <h2 class="card-title">Você Sabia?</h2>
+                    <p class="page-intro">Separamos algumas coisas que aconteceram durante a produção e que você provavelmente não imaginava.</p>
+
+                    <!-- Lista de curiosidades/fatos interessantes -->
+                    <ul class="trivia-list">
+                        <!-- Primeira curiosidade -->
+                        <li class="trivia-item">
+                            <div class="trivia-image">
+                                <img src="../assets/images/scroll-solid-full.svg" alt="Curiosidade sobre o roteiro" />
+                            </div>
+                            <div class="trivia-text">
+                                <strong>Cena deletada</strong>
+                                <p>A primeira versão do roteiro tinha uma cena que ocorria em um cinema, onde aparecia um esqueleto por conta de uma piada. A cena precisou ser desconsiderada devido a imprevistos e este mesmo esqueleto aparece no Making of!</p>
+                            </div>
+                        </li>
+
+                        <!-- Segunda curiosidade (inverteu a ordem da imagem pro layout alternado) -->
+                        <li class="trivia-item reverse">
+                            <div class="trivia-image">
+                                <img src="../assets/images/signature-solid-full.svg" alt="Curiosidade sobre o nome" />
+                            </div>
+                            <div class="trivia-text">
+                                <strong>Antes de sair do papel</strong>
+                                <p>O planejamento prévio do curta já estava sendo discutido há muitos meses antes de ser botado em prática e passou por até estudos de VFX primários com footages teste para ser realizado na versão final.</p>
+                            </div>
+                        </li>
+
+                        <!-- Terceira curiosidade -->
+                        <li class="trivia-item">
+                            <div class="trivia-image">
+                                <img src="../assets/images/masks-theater-solid-full.svg" alt="Curiosidade sobre a gravação" />
+                            </div>
+                            <div class="trivia-text">
+                                <strong>Poder da pós-produção</strong>
+                                <p>Para qualidade total superior do áudio, todas as falas de todo o curta foram redubladas em estúdio e com todos os efeitos sonoros sendo adicionados na pós-produção. 0% do áudio original foi de fato utilizado.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <footer id="footer">
+                <p>&copy; 2025 Mamihlapinatapai. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script principal da página -->
+        <script src="../scripts/main.js"></script>
+    </body>
+</html>

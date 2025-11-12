@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <!-- Configurações básicas da página -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mamihlapinatapai</title>
+
+        <!-- Ícones e estilos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+        <link rel="stylesheet" href="styles/style.css" />
+
+        <link rel="preload" as="image" href="/assets/poster.webp" />
+    </head>
+
+    <body>
+        <!-- Tudo da página fica dentro desse wrapper -->
+        <div id="wrapper">
+            <!-- Cabeçalho com logo e menu de navegação -->
+            <div id="header">
+                <h1 id="logo">
+                    <a href="index.html">
+                        <img src="assets/logo-banner.png" alt="Mamihlapinatapai - Página Inicial" />
+                    </a>
+                </h1>
+
+                <!-- Botão do menu (aquele hambúrguer pros dispositivos móveis) -->
+                <button id="menu-toggle" aria-controls="nav-bar" aria-expanded="false" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul id="nav-bar">
+                    <li class="nav-link">
+                        <a href="index.html"><i class="fa-solid fa-home"></i> Início</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="pages/making-of.html"><i class="fa-solid fa-video"></i> Making Of</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="pages/elenco.html"><i class="fa-solid fa-clapperboard"></i> Elenco</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="pages/contato.html"><i class="fa-solid fa-phone"></i> Contato</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="pages/curiosidades.html"><i class="fa-solid fa-scroll"></i> Curiosidades</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="pages/oraculo.html"><i class="fa-solid fa-dice"></i> Oráculo</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Seção principal da página inicial -->
+            <div id="home-container">
+                <!-- Bloco com o vídeo e o botão pra assistir -->
+                <div id="video">
+                    <a href="https://www.youtube.com/watch?v=07-1MCAg-0E" target="_blank" class="video-preview-box" aria-label="Assistir ao trailer de Mamihlapinatapai no YouTube">
+                        <img src="assets/images/thumbnail.jpg" alt="Thumbnail do trailer de Mamihlapinatapai" />
+
+                        <!-- Isso aqui é tipo um botão de play fake (só pra estética mesmo) -->
+                        <div class="play-icon-overlay">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                    </a>
+
+                    <!-- Botão pra assistir direto no YouTube -->
+                    <a target="_blank" class="button-secondary" href="https://www.youtube.com/watch?v=07-1MCAg-0E"> <i class="fa-brands fa-youtube"></i>Assistir 'Mamihlapinatapai' no YouTube </a>
+                </div>
+
+                <!-- Seção sobre o curta e o elenco -->
+                <div id="about">
+                    <!-- Tags de gênero/tema do projeto -->
+                    <div id="project-tags">
+                        <p class="p-tag">Comédia</p>
+                        <p class="p-tag">Romance</p>
+                        <p class="p-tag">Humor ácido</p>
+                    </div>
+
+                    <!-- Descrição do curta -->
+                    <div id="project-description">
+                        <p>
+                            Um moleque acredita estar vivendo um Mamihlapinatapai ao se encantar com uma garota que não conhece em um parque. A palavra, da língua Yagan, descreve um olhar trocado entre duas pessoas no qual ambas desejam ter uma relação, mas nenhuma toma uma iniciativa. O protagonista entra numa série de devaneios buscando fugir da responsabilidade real e viver uma ilusão de seus
+                            sonhos, mas sempre em vão.
+                        </p>
+                    </div>
+
+                    <!-- Mini prévia do elenco -->
+                    <div class="cast-preview">
+                        <h3 class="card-subtitle">Conheça o Elenco</h3>
+
+                        <!-- Avatares do elenco  -->
+                        <div class="cast-avatar-row">
+                            <img src="assets/images/integrantes/anna.jpg" alt="Foto Anna Moura" class="cast-avatar-preview" />
+                            <img src="assets/images/integrantes/camila.jpg" alt="Foto Carolina Laitano" class="cast-avatar-preview" />
+                            <img src="assets/images/integrantes/polyana.jpg" alt="Foto Polyana Mendes" class="cast-avatar-preview" />
+                        </div>
+
+                        <!-- Link pra ver o elenco completo -->
+                        <a href="pages/elenco.html" class="button-secondary"> <i class="fa-solid fa-clapperboard"></i>Ver Elenco Completo </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <footer id="footer">
+                <p>&copy; 2025 Mamihlapinatapai. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script principal da página -->
+        <script src="scripts/main.js"></script>
+    </body>
+</html>

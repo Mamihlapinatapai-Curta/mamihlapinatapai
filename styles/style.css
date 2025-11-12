@@ -1,0 +1,1083 @@
+/* 1. Variáveis Globais (Tema) */
+:root {
+    --background-image-url: url("../assets/poster.webp");
+    --font-primary: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-secondary: Arial, sans-serif;
+    --color-primary-dark: #000000;
+    --color-primary-medium: #1a1a1a;
+    --color-background-light: #f5f5f5;
+    --color-background-card: #ffffff;
+    --color-accent-dark: #333333;
+    --color-accent-light: #e6e6e6;
+    --color-accent-hover: #cccccc;
+    --color-accent-transparent: rgba(0, 0, 0, 0.08);
+    --color-text-on-dark-bg: #ffffff;
+    --color-text-on-light-bg: #000000;
+    --color-text-on-accent-bg: #000000;
+    --color-text-black: #000000;
+    --color-text-gray: #666666;
+    --color-text-light-gray: #999999;
+    --color-border-dark: #333333;
+    --color-border-light: #dddddd;
+    --color-placeholder-bg: #f0f0f0;
+    --color-background-pattern-dot: #d9d9d9;
+    --border-radius-small: 6px;
+    --border-radius-medium: 15px;
+    --border-radius-large: 20px;
+    --border-radius-circle: 50%;
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 6px 12px rgba(0, 0, 0, 0.12);
+    --shadow-nav: 0 8px 16px rgba(0, 0, 0, 0.5);
+    --header-height: 75px;
+}
+
+/* 2. Reset Básico e Globais */
+*,
+body,
+html {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Container principal da página */
+#wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    gap: 4rem;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #050505, #0d0d0d 50%, #000000);
+    position: relative;
+    overflow: hidden;
+    padding-top: 0;
+}
+
+/* Animação de corações caindo */
+#wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15.7 4C18.87 4 21 6.98 21 9.76C21 15.39 12.16 20 12 20C11.84 20 3 15.39 3 9.76C3 6.98 5.13 4 8.3 4C10.12 4 11.31 4.91 12 5.71C12.69 4.91 13.88 4 15.7 4Z' stroke='%23ffffffaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 50px 50px;
+    background-repeat: repeat;
+    will-change: transform;
+    animation: fallVertical 14s linear infinite;
+    opacity: 0.25;
+}
+
+@keyframes fallVertical {
+    0% {
+        transform: translateY(-60px);
+    }
+    100% {
+        transform: translateY(800px);
+    }
+}
+
+/* Imagem de fundo (poster) com fade-in */
+#wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--background-image-url, url("../assets/poster.webp")) center/cover;
+    filter: brightness(0.5) blur(2px);
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+    z-index: 1;
+}
+
+body.loaded #wrapper::before {
+    opacity: 1;
+}
+
+/* Garante que o conteúdo fique sobre os fundos */
+#wrapper > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 3. Componentes Reutilizáveis */
+
+/* Botão secundário (ex: Ver mais) */
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 8px 10px;
+    border-radius: var(--border-radius-small);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-primary-medium);
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.button-secondary:hover {
+    background-color: var(--color-accent-transparent);
+    border-bottom-color: var(--color-accent-dark);
+    color: var(--color-primary-dark);
+}
+
+/* Tags (ex: Gênero) */
+.p-tag {
+    display: inline-block;
+    border: 1px solid var(--color-accent-dark);
+    border-radius: var(--border-radius-large);
+    text-align: center;
+    padding: 4px 14px;
+    color: var(--color-text-on-accent-bg);
+    background-color: var(--color-accent-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.p-tag:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-primary-dark);
+}
+
+/* 4. Layout Principal (Header/Footer) */
+
+#header {
+    width: 95%;
+    margin: 0 auto;
+    padding: 0 5%;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-primary-dark);
+    position: relative;
+    z-index: 30;
+    border-radius: 0 0 15px 15px;
+}
+
+#logo {
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    height: 100%;
+    flex-shrink: 1;
+    min-width: 150px;
+}
+
+#logo a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+#logo a img {
+    height: 75%;
+    width: auto;
+    max-height: 55px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Botão de menu mobile (hambúrguer) */
+#menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-on-dark-bg);
+    font-size: 30px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 35;
+    order: 3;
+}
+
+/* Barra de navegação (desktop) */
+#nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nav-link a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text-on-dark-bg);
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    padding: 8px 10px;
+    border-radius: var(--border-radius-small);
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nav-link a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--color-text-on-dark-bg);
+    border-bottom-color: var(--color-text-on-dark-bg);
+}
+
+#footer {
+    width: 100%;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    font-size: 24px;
+    color: var(--color-primary-medium);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+#footer p {
+    font-size: 0.85rem;
+    color: var(--color-text-on-dark-bg);
+}
+
+/* 5. Layouts de Página (Containers) */
+
+/* Container da página Home */
+#home-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Container da página Elenco */
+#cast-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* Container de páginas genéricas (ex: Contato) */
+#page-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 6. Estilos de Conteúdo (Cards) */
+
+/* Estilo base para os cards brancos */
+.page-card,
+#about,
+#video,
+.cast-box {
+    padding: 1.25rem;
+    border-radius: var(--border-radius-medium);
+    background-color: var(--color-background-card);
+    border: 1px solid var(--color-border-light);
+    box-shadow: var(--shadow-light);
+}
+
+/* Cards principais da Home */
+#about,
+#video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+}
+
+#video {
+    gap: 1.5rem;
+}
+
+/* Título principal dentro de um card */
+.card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-on-light-bg);
+    margin-bottom: 0.75rem;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 0.75rem;
+    position: relative;
+    border-bottom: none;
+}
+
+/* Linha decorativa abaixo do título */
+.card-title::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: var(--color-accent-dark);
+    border-radius: 2px;
+}
+
+.card-subtitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-on-light-bg);
+    margin-bottom: 1rem;
+    width: 100%;
+    text-align: center;
+}
+
+#project-tags {
+    margin-bottom: 0.75rem;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+#project-description {
+    text-align: center;
+    width: 100%;
+    padding: 0.75rem 0;
+    line-height: 1.6;
+    color: var(--color-text-on-light-bg);
+}
+
+/* Box de preview do vídeo */
+.video-preview-box {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-dark);
+}
+
+.video-preview-box img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    filter: grayscale(20%);
+}
+
+.video-preview-box .play-icon-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: var(--color-background-card);
+    opacity: 0.8;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.video-preview-box:hover img {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+}
+
+.video-preview-box:hover .play-icon-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Preview do elenco (avatares redondos) */
+.cast-preview {
+    width: 100%;
+    border-top: 1px solid var(--color-border-light);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cast-avatar-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.cast-avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: var(--border-radius-circle);
+    object-fit: cover;
+    border: 3px solid var(--color-background-light);
+    box-shadow: var(--shadow-light);
+    transition: filter 0.3s ease;
+}
+
+.cast-avatar-preview:hover {
+    filter: grayscale(0%);
+}
+
+/* Layout dos cards de Elenco */
+.cast-box {
+    font-family: var(--font-secondary);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* Card da esquerda (70%) com 2 colunas */
+#cast-container > .cast-box:first-child {
+    width: calc(70% - 1rem);
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Card da direita (30%) com 1 coluna */
+#cast-container > .cast-box:nth-child(2) {
+    width: calc(30% - 1rem);
+    grid-template-columns: 1fr;
+}
+
+/* Título de segmento (ex: Elenco Principal) */
+.cast-segment {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-text-black);
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+    grid-column: 1 / -1; /* Ocupa todas as colunas do grid */
+}
+
+.cast-segment::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--color-accent-dark);
+    border-radius: 2px;
+}
+
+/* Box individual de um membro do elenco */
+.cast-member-box {
+    display: flex;
+    align-items: center;
+    min-width: 250px;
+    border: 1px solid var(--color-border-light);
+    padding: 0.5rem;
+    border-radius: var(--border-radius-small);
+    transition: background-color 0.2s ease;
+    text-align: left;
+}
+
+.cast-member-box:hover {
+    background-color: var(--color-background-light);
+}
+
+.avatar-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--border-radius-circle);
+    margin-right: 1rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.member-character {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-text-black);
+    margin: 0;
+}
+
+.member-name {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--color-text-gray);
+    margin: 0;
+}
+
+/* 7. Estilos de Página Específicos */
+
+/* Lista (Making of) */
+.making-of-features {
+    width: 100%;
+    border-top: 1px solid var(--color-border-light);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.feature-list {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    max-width: 400px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-item i {
+    font-size: 24px;
+    color: var(--color-accent-dark);
+    padding-top: 5px;
+    width: 30px;
+    text-align: center;
+}
+
+.feature-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-item strong {
+    font-size: 1.1rem;
+    color: var(--color-text-on-light-bg);
+    margin-bottom: 0.25rem;
+}
+
+.feature-item span {
+    font-size: 0.9rem;
+    color: var(--color-text-gray);
+    line-height: 1.4;
+}
+
+/* Página de Contato */
+.page-card {
+    padding: 2rem;
+}
+
+.page-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--color-text-gray);
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}
+
+.contact-list {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-top: 1px solid var(--color-border-light);
+    padding-top: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item i {
+    font-size: 28px;
+    color: var(--color-primary-medium);
+    padding-top: 5px;
+    width: 35px;
+    text-align: center;
+}
+
+.contact-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-item strong {
+    font-size: 1.2rem;
+    color: var(--color-text-on-light-bg);
+    margin-bottom: 0.25rem;
+}
+
+.contact-item span {
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    line-height: 1.4;
+}
+
+.contact-item a {
+    font-size: 1rem;
+    color: var(--color-primary-medium);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px dashed var(--color-accent-hover);
+    transition: border-bottom-color 0.2s;
+}
+
+.contact-item a:hover {
+    border-bottom: 2px solid var(--color-accent-dark);
+}
+
+.contact-item.highlight i {
+    color: var(--color-accent-dark);
+}
+
+/* Página Curiosidades (Trivia) */
+.trivia-list {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.trivia-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+}
+
+.trivia-item:not(:last-child) {
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.trivia-image {
+    flex-shrink: 0;
+    width: 150px;
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+.trivia-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.trivia-item:hover .trivia-image img {
+    filter: grayscale(0%);
+}
+
+.trivia-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.trivia-text strong {
+    font-size: 1.2rem;
+    color: var(--color-text-on-light-bg);
+    margin-bottom: 0.5rem;
+}
+
+.trivia-text p {
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.trivia-item.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Jogo Oráculo (Componente Interativo) */
+.oracle-game {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.oracle-display {
+    width: 100%;
+    max-width: 400px;
+    min-height: 100px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-background-light);
+    border: 1px dashed var(--color-border-dark);
+    border-radius: var(--border-radius-medium);
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+.oracle-display i {
+    font-size: 2.5rem;
+    color: var(--color-primary-medium);
+}
+
+.oracle-display.dice-roll-animation i {
+    animation: dice-roll 0.1s infinite linear;
+}
+
+.oracle-display.dice-roll-animation {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.pulse-me {
+    animation: pulse-text 1.5s infinite ease-in-out;
+}
+
+.button-secondary:disabled,
+#oracle-button:disabled {
+    background-color: var(--color-border-light);
+    color: var(--color-text-light-gray);
+    border-color: transparent;
+    cursor: wait;
+    animation: none;
+}
+
+/* Animações */
+
+@keyframes dice-roll {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate3d(-5px, 5px, 0) rotate(90deg);
+    }
+    50% {
+        transform: translate3d(5px, -5px, 0) rotate(180deg);
+    }
+    75% {
+        transform: translate3d(-5px, 0, 0) rotate(270deg);
+    }
+    100% {
+        transform: translate3d(0, 5px, 0) rotate(360deg);
+    }
+}
+
+@keyframes shake {
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+@keyframes pulse-text {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* 8. Responsividade */
+
+/* Breakpoint principal: Tablet e menu mobile */
+@media (max-width: 1080px) {
+    :root {
+        --header-height: 65px;
+    }
+
+    /* Adiciona padding p/ compensar header fixo */
+    #wrapper {
+        padding-top: var(--header-height);
+    }
+
+    /* Header fixo no topo em telas menores */
+    #header {
+        height: var(--header-height);
+        padding: 0 15px;
+        border-radius: 0;
+        width: 100%;
+        margin: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    /* Mostra o botão hambúrguer */
+    #menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    #logo a {
+        height: var(--header-height);
+    }
+
+    #logo a img {
+        height: 75%;
+        max-height: 45px;
+    }
+
+    /* Menu hambúrguer (dropdown) */
+    #nav-bar {
+        display: none;
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: var(--color-primary-dark);
+        box-shadow: var(--shadow-nav);
+        z-index: 29;
+        padding: 10px 0;
+        border-bottom: 2px solid var(--color-primary-medium);
+        border-radius: 0;
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+    }
+
+    /* Classe .active é ligada/desligada via JS */
+    #nav-bar.active {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .nav-link a {
+        width: 100%;
+        padding: 12px 10px;
+        justify-content: flex-start;
+    }
+
+    .nav-link:not(:last-child) {
+        margin-bottom: 5px;
+    }
+
+    /* Containers de página ocupam 100% */
+    #home-container,
+    #page-container {
+        width: 100%;
+        padding: 0 15px;
+        gap: 1.5rem;
+        max-width: none;
+        margin-top: 1.5rem; /* Espaço extra abaixo do header */
+    }
+
+    /* Elenco empilhado no tablet/mobile */
+    #cast-container {
+        width: 100%;
+        margin: 0 auto;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 1.5rem; /* Espaço extra abaixo do header */
+    }
+
+    #cast-container > .cast-box:first-child,
+    #cast-container > .cast-box:nth-child(2) {
+        width: 100%;
+    }
+
+    .cast-box {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    #cast-container > .cast-box:nth-child(2) {
+        grid-template-columns: 1fr;
+    }
+
+    /* Permite que o membro do elenco encolha */
+    .cast-member-box {
+        min-width: 0;
+    }
+}
+
+/* Ajustes finos para mobile */
+@media (max-width: 768px) {
+    #wrapper {
+        gap: 2rem;
+    }
+
+    /* Empilha os cards da home */
+    #home-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #about,
+    #video {
+        max-width: 100%;
+    }
+
+    .page-card,
+    #about,
+    #video,
+    .cast-box {
+        padding: 1rem;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+    }
+
+    .card-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .page-intro {
+        font-size: 1rem;
+    }
+
+    .video-preview-box .play-icon-overlay {
+        font-size: 60px;
+    }
+
+    #cast-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Empilha curiosidades */
+    .trivia-item,
+    .trivia-item.reverse {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .trivia-image {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .trivia-text {
+        align-items: center;
+    }
+
+    .oracle-display {
+        max-width: 100%;
+        font-size: 1.1rem;
+        min-height: 80px;
+    }
+
+    .oracle-display i {
+        font-size: 2.2rem;
+    }
+}
+
+/* Celulares menores */
+@media (max-width: 480px) {
+    html {
+        font-size: 90%;
+    }
+
+    #logo a img {
+        max-height: 40px;
+    }
+
+    #wrapper {
+        gap: 1.5rem;
+    }
+
+    #home-container,
+    #page-container {
+        padding: 0 10px;
+    }
+
+    #footer {
+        padding: 1.5rem 1rem;
+        margin-top: 2rem;
+    }
+
+    .social-links {
+        gap: 1rem;
+    }
+
+    /* Empilha o avatar e o texto do membro do elenco */
+    .cast-member-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .avatar-icon {
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+    }
+
+    .video-preview-box .play-icon-overlay {
+        font-size: 50px;
+    }
+
+    .button-secondary {
+        width: 100%;
+    }
+}

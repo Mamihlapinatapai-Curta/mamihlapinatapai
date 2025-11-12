@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <!-- Configurações básicas da página -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mamihlapinatapai - Elenco</title>
+
+        <!-- Ícones e estilos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+        <link rel="stylesheet" href="../styles/style.css" />
+
+        <link rel="preload" as="image" href="../assets/poster.webp" />
+    </head>
+
+    <body>
+        <!-- Estrutura principal da página -->
+        <div id="wrapper">
+            <!-- Cabeçalho com logo e menu de navegação -->
+            <div id="header">
+                <h1 id="logo">
+                    <a href="../index.html">
+                        <img src="../assets/logo-banner.png" alt="Mamihlapinatapai - Página Inicial" />
+                    </a>
+                </h1>
+
+                <!-- Botão do menu (aquele hambúrguer pra mobile) -->
+                <button id="menu-toggle" aria-controls="nav-bar" aria-expanded="false" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul id="nav-bar">
+                    <li class="nav-link">
+                        <a href="../index.html"><i class="fa-solid fa-home"></i> Início</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="making-of.html"><i class="fa-solid fa-video"></i> Making Of</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="elenco.html"><i class="fa-solid fa-clapperboard"></i> Elenco</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="contato.html"><i class="fa-solid fa-phone"></i> Contato</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="curiosidades.html"><i class="fa-solid fa-scroll"></i> Curiosidades</a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="oraculo.html"><i class="fa-solid fa-dice"></i> Oráculo</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Container principal da página do Elenco -->
+            <div id="cast-container">
+                <!-- Seção Produção -->
+                <div class="cast-box">
+                    <h2 class="cast-segment">Produção e Direção</h2>
+                    <!-- Membros da equipe de produção -->
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/bruno2.jpg" alt="Foto Bruno Lobo" />
+                        <div>
+                            <h3 class="member-character">Bruno Lobo</h3>
+                            <h4 class="member-name">Making Of</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/bruno.jpg" alt="Foto Bruno Navarro" />
+                        <div>
+                            <h3 class="member-character">Bruno Navarro Gamba</h3>
+                            <h4 class="member-name">Roteirista e ator</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/davi.jpg" alt="Foto Davi Oliveira" />
+                        <div>
+                            <h3 class="member-character">Davi Oliveira Santos</h3>
+                            <h4 class="member-name">Produtor Executivo</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/rafael.jpg" alt="Foto Rafael Caballeria" />
+                        <div>
+                            <h3 class="member-character">Rafael Caballeria Ferreira</h3>
+                            <h4 class="member-name">Fotografia</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/raul.jpg" alt="Foto Raul Vieira" />
+                        <div>
+                            <h3 class="member-character">Raul Vieira Silva</h3>
+                            <h4 class="member-name">Direção</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/yasmim.jpg" alt="Foto Yasmim Saldones" />
+                        <div>
+                            <h3 class="member-character">Yasmim Saldones Medeiros</h3>
+                            <h4 class="member-name">Figurinista</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção Elenco -->
+                <div class="cast-box">
+                    <h2 class="cast-segment">Elenco</h2>
+                    <!-- Membros do elenco principal -->
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/anna.jpg" alt="Foto Anna Moura" />
+                        <div>
+                            <h3 class="member-character">Anna Moura</h3>
+                            <h4 class="member-name">"Garota Linda"</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/camila.jpg" alt="Foto Camila Laitano" />
+                        <div>
+                            <h3 class="member-character">Camila Laitano</h3>
+                            <h4 class="member-name">"Garota Tímida"</h4>
+                        </div>
+                    </div>
+                    <div class="cast-member-box">
+                        <img class="avatar-icon" src="../assets/images/integrantes/polyana.jpg" alt="Foto Polyana Mendes" />
+                        <div>
+                            <h3 class="member-character">Polyana Mendes</h3>
+                            <h4 class="member-name">"Garota Legal"</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <footer id="footer">
+                <p>&copy; 2025 Mamihlapinatapai. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script principal da página -->
+        <script src="../scripts/main.js"></script>
+    </body>
+</html>
